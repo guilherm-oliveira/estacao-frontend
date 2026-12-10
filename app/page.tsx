@@ -72,7 +72,10 @@ export default function Page() {
     "5y": 5 * 365 * 24 * 60 * 60 * 1000,
   }
 
-  const api = 'https://estacao-meteorologica-backend-7kki.onrender.com';
+  const api = process.env.NEXT_PUBLIC_API_URL;
+  if (!api) {
+    throw new Error("NEXT_PUBLIC_API_URL não está definida. Configure essa variável de ambiente (.env.local ou nas configurações do Vercel).");
+  }
 
   useEffect(() => {
     let cancelled = false;
